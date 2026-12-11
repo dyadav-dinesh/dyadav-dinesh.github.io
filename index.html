@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinesh Yadav – Storage &amp; Infrastructure Engineer</title>
+<meta name="description" content="Dinesh Yadav, Professional Services Engineer 3 at NetApp India. Enterprise storage and infrastructure: ONTAP, StorageGRID, SAN/NAS, Linux and upgrades at scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aisle: #EEF2F3;      /* page: cold aisle */
+    --ink: #172026;        /* text */
+    --steel: #55656F;      /* secondary text */
+    --rule: #CBD5DA;
+    --chassis: #232C32;    /* shelf body */
+    --led: #5CC8FF;
+    --led-off: #34414A;
+    --link: #1F6FA3;
+    --bay-1: #3B4851;      /* oldest role */
+    --bay-2: #4F6371;
+    --bay-3: #6C8597;
+    --bay-4: #A3C4D8;      /* current role */
+    --measure: 68ch;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--aisle);
+    color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding-top: clamp(3rem, 9vw, 6.5rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(3rem, 10.5vw, 7.25rem);
+    line-height: 0.92;
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.02em;
+  }
+
+  .hero .role {
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    font-weight: 600;
+    font-variation-settings: "wdth" 112;
+  }
+
+  .hero .lede {
+    max-width: 58ch;
+    margin: 1rem 0 0;
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    color: var(--steel);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+
+  .actions .primary {
+    display: inline-block;
+    padding: 0.7rem 1.15rem;
+    background: var(--ink);
+    color: var(--aisle);
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  .actions .primary:hover { background: var(--link); color: #fff; }
+  .actions a:not(.primary) { display: inline-block; padding: 0.7rem 0; }
+
+  /* ---------- Disk shelf ---------- */
+  .shelf-figure { margin: 2.5rem 0 0; }
+
+  .shelf {
+    position: relative;
+    background: var(--chassis);
+    border-radius: 7px;
+    padding: clamp(8px, 1.4vw, 14px) clamp(22px, 3.2vw, 38px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  /* rack ears */
+  .shelf::before, .shelf::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    width: clamp(8px, 1.2vw, 13px);
+    border-radius: 3px;
+    background: repeating-linear-gradient(to bottom, #3A464E 0 3px, #2B353C 3px 7px);
+  }
+  .shelf::before { left: clamp(6px, 0.9vw, 11px); }
+  .shelf::after { right: clamp(6px, 0.9vw, 11px); }
+
+  .bays {
+    display: grid;
+    grid-template-columns: repeat(var(--count, 24), 1fr);
+    gap: clamp(2px, 0.4vw, 5px);
+  }
+
+  .bay {
+    position: relative;
+    height: clamp(84px, 13vw, 140px);
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,0.0) 0 5px, rgba(0,0,0,0.16) 5px 7px) 50% 62% / 46% 52% no-repeat,
+      var(--tint);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: filter 160ms ease;
+  }
+  .bay::before { /* LED */
+    content: "";
+    position: absolute;
+    top: clamp(5px, 0.9vw, 9px);
+    left: 50%;
+    width: clamp(4px, 0.55vw, 6px);
+    height: clamp(4px, 0.55vw, 6px);
+    margin-left: calc(clamp(4px, 0.55vw, 6px) / -2);
+    border-radius: 50%;
+    background: var(--led-off);
+  }
+  .bay.lit::before {
+    background: var(--led);
+    box-shadow: 0 0 6px 1px rgba(92,200,255,0.75);
+  }
+  .bay.newest.lit::before { animation: activity 2.4s ease-in-out 1.6s infinite; }
+
+  @keyframes activity {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .shelf[data-focus] .bay { filter: brightness(0.6) saturate(0.6); }
+  .shelf[data-focus="0"] .bay[data-role="0"],
+  .shelf[data-focus="1"] .bay[data-role="1"],
+  .shelf[data-focus="2"] .bay[data-role="2"],
+  .shelf[data-focus="3"] .bay[data-role="3"] { filter: none; }
+
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(var(--count, 24), 1fr);
+    gap: 0 clamp(2px, 0.4vw, 5px);
+    margin: 0.85rem clamp(22px, 3.2vw, 38px) 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .legend li {
+    padding: 0.55rem 0.5rem 0 0;
+    border-top: 3px solid var(--tint);
+    cursor: default;
+  }
+  .legend li:focus-visible { outline-offset: 2px; }
+  .legend strong { display: block; font-weight: 650; }
+  .legend span { color: var(--steel); }
+
+  .shelf-figure figcaption {
+    margin: 1.25rem 0 0;
+    color: var(--steel);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Sections ---------- */
+  main > section { padding: clamp(3rem, 7vw, 4.5rem) 0 0; }
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+    line-height: 1.1;
+    font-weight: 750;
+    font-variation-settings: "wdth" 118;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    font-weight: 700;
+    font-variation-settings: "wdth" 108;
+  }
+
+  /* Experience: dated sequence */
+  .jobs { margin: 0; padding: 0; list-style: none; }
+  .job {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0 2rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job .when {
+    margin: 0.2rem 0 0;
+    color: var(--steel);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .job .where { margin: 0.15rem 0 0; color: var(--steel); }
+  .job ul { max-width: var(--measure); margin: 0.85rem 0 0; padding-left: 1.1rem; }
+  .job li { margin: 0.4rem 0; }
+  .job li::marker { color: var(--bay-3); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 11rem 1fr; gap: 0.9rem 2rem; margin: 0; }
+  .skills dt { font-weight: 650; }
+  .skills dd { margin: 0; max-width: var(--measure); color: var(--ink); }
+
+  /* Two-up lower sections */
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(3rem, 7vw, 4.5rem);
+  }
+  .pair ul { margin: 0; padding-left: 1.1rem; }
+  .pair li { margin: 0.5rem 0; }
+  .pair li::marker { color: var(--bay-3); }
+  .pair .note { color: var(--steel); }
+
+  .learning { margin: 0; padding: 0; list-style: none; max-width: var(--measure); }
+  .learning li { margin: 0 0 1.1rem; }
+  .learning strong { font-weight: 650; }
+
+  /* Contact */
+  .contact { padding-bottom: clamp(3rem, 8vw, 5rem); }
+  .contact .big {
+    display: inline-block;
+    margin: 0;
+    font-size: clamp(1.35rem, 4.2vw, 2.4rem);
+    font-weight: 700;
+    font-variation-settings: "wdth" 110;
+    word-break: break-word;
+  }
+  .contact p { max-width: var(--measure); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 0 2.5rem;
+    color: var(--steel);
+    font-size: 0.875rem;
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 760px) {
+    .legend {
+      display: block;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .legend li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.5rem;
+      align-items: baseline;
+      border-top: 0;
+      border-left: 4px solid var(--tint);
+      padding: 0.15rem 0 0.15rem 0.6rem;
+      margin: 0.45rem 0;
+    }
+    .legend strong { display: inline; }
+    .job, .skills { grid-template-columns: 1fr; }
+    .job .when { margin: 0 0 0.3rem; }
+    .skills dd { margin-bottom: 0.6rem; }
+    .pair { grid-template-columns: 1fr; }
+    .pair > section + section { padding-top: 3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bay.newest.lit::before { animation: none; }
+    .bay { transition: none; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .actions, .shelf-figure { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <h1>Dinesh Yadav</h1>
+  <p class="role">Professional Services Engineer 3, NetApp India</p>
+  <p class="lede">Storage and infrastructure engineer in Bangalore. I plan and run upgrades for about 400 ONTAP, StorageGRID and cluster-switch nodes, and keep the servers around them patched and secure.</p>
+  <ul class="actions">
+    <li><a class="primary" href="mailto:dinesh19970921@outlook.com">Email me</a></li>
+    <li id="resume-link"><a href="resume.pdf">Download résumé (PDF)</a></li>
+    <li id="github-link" hidden><a href="#">GitHub</a></li>
+  </ul>
+
+  <figure class="shelf-figure">
+    <div class="shelf" id="shelf" role="img" aria-label="A disk shelf where each drive bay is about four months of work: Wipro 2017 to 2019, Quess 2021 to 2022, Binary Global for Bharti Airtel 2022 to 2024, and NetApp from 2024 to now.">
+      <div class="bays" id="bays"></div>
+    </div>
+    <ul class="legend" id="legend"></ul>
+    <figcaption id="shelf-caption">Each drive bay is about four months of hands-on infrastructure work.</figcaption>
+  </figure>
+</header>
+
+<main class="wrap">
+
+  <section id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <ol class="jobs" reversed>
+      <li class="job">
+        <p class="when">Oct 2024 – now</p>
+        <div>
+          <h3>Professional Services Engineer 3 (L3)</h3>
+          <p class="where">NetApp India Pvt Ltd</p>
+          <ul>
+            <li>Own upgrades for about 400 nodes under NetApp Managed Upgrade Services (MUS): I recommend target versions, run upgrade calls with customers, and upgrade cluster switches, ONTAP clusters and StorageGRID.</li>
+            <li>Run end-to-end infrastructure upgrades for 10+ enterprise customers across StorageGRID, ONTAP, Ubuntu, RHEL, Windows Server, VMware, ELK Stack, Nessus, Cisco/Cumulus switches and Palo Alto firewalls in HA configuration.</li>
+            <li>Look after a fleet of 30+ Ubuntu servers and Windows patching through WSUS. Built Ubuntu and RHEL package repositories that cut patching time by about 30%.</li>
+            <li>Run and upgrade Nessus Professional for vulnerability scanning, and manage endpoint security through ePolicy Orchestrator (ePO).</li>
+            <li>Resolve 100+ incidents and service requests a year within SLA, keeping customer environments at 99.9%+ availability.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="when">Jan 2022 – Oct 2024</p>
+        <div>
+          <h3>Storage Administrator</h3>
+          <p class="where">Binary Global Limited, resident engineer at Bharti Airtel</p>
+          <ul>
+            <li>Managed 300+ ONTAP nodes and deployed NetApp AFF and StorageGRID systems (SG5712, SG6060, SGF6024, SG1000) across multisite and single-site grids.</li>
+            <li>Ran automated and manual non-disruptive ONTAP upgrades (ANDU/MNDU) with zero downtime.</li>
+            <li>Handled MetroCluster configuration and upgrades, cluster takeover/giveback, and geo-level SnapMirror failover/failback.</li>
+            <li>Migrated object data between grids with Apache NiFi, and set up, converted and decommissioned ONTAP clusters.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="when">Jan 2021 – Jan 2022</p>
+        <div>
+          <h3>Storage Administrator</h3>
+          <p class="where">Quess Corp Limited</p>
+          <ul>
+            <li>Maintained Isilon, Unity, VNX, Dell MD3200 and Lenovo DS4200 storage with daily health checks on hardware, IOPS and CPU.</li>
+            <li>Led a migration from HP NAS to EMC Unity NAS with zero data loss.</li>
+            <li>Planned capacity upgrades for Isilon clusters and Unity systems, and managed NAS shares, SAN LUNs and quotas.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="when">Aug 2017 – Sep 2019</p>
+        <div>
+          <h3>System Administrator</h3>
+          <p class="where">Wipro Limited</p>
+          <ul>
+            <li>Administered NetApp and EMC storage, Fibre Channel SAN and NAS for enterprise clients across the NCR region.</li>
+            <li>Configured SnapMirror and SnapVault for disaster recovery, backup and archival.</li>
+            <li>Implemented Fibre Channel zoning on Brocade and Cisco fabrics and performed Cluster-Mode ONTAP upgrades.</li>
+            <li>Provided 24x7 support within SLA, including root cause analysis, data centre shutdowns and DR drills.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <dl class="skills">
+      <dt>Storage</dt>
+      <dd>NetApp ONTAP, StorageGRID, AFF, MetroCluster; EMC Isilon, Unity, VNX; SAN/NAS, S3 object storage, iSCSI, Fibre Channel, NFS, CIFS/SMB</dd>
+      <dt>Operating systems</dt>
+      <dd>Ubuntu, Red Hat Enterprise Linux, Windows Server</dd>
+      <dt>Virtualization</dt>
+      <dd>VMware vSphere, Linux KVM</dd>
+      <dt>Networking</dt>
+      <dd>Brocade and Cisco fabrics, Fibre Channel SAN, HAProxy, Palo Alto firewalls (HA), Cumulus and Cisco switches</dd>
+      <dt>Security and monitoring</dt>
+      <dd>Nessus Professional, ePolicy Orchestrator (ePO), WSUS, ELK Stack, Active IQ Unified Manager</dd>
+      <dt>Tools</dt>
+      <dd>SnapCenter, Apache NiFi, SANtricity, AWS CLI</dd>
+      <dt>Ways of working</dt>
+      <dd>ITIL incident, change and problem management; customer-facing upgrade planning</dd>
+    </dl>
+  </section>
+
+  <div class="pair">
+    <section id="certifications" aria-labelledby="cert-h">
+      <h2 id="cert-h">Certifications</h2>
+      <ul>
+        <li>NetApp Certified Professional Data Administrator, ONTAP</li>
+        <li>NetApp Certified Specialist Implementation Engineer, Data Protection</li>
+        <li>NetApp Certified Professional Hybrid Cloud Administrator</li>
+      </ul>
+    </section>
+
+    <section id="education" aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <ul>
+        <li>Diploma in Electronic Engineering, Board of Technical Education, Delhi <span class="note">(2017)</span></li>
+        <li>Senior Secondary (Class XII), NIOS, Delhi <span class="note">(2020)</span></li>
+        <li>Secondary School (Class X), CBSE, Delhi <span class="note">(2014)</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="learning" aria-labelledby="learning-h">
+    <h2 id="learning-h">What I'm learning now</h2>
+    <ul class="learning">
+      <li><strong>AI and machine learning.</strong> Learning Python and ML fundamentals, working toward building a small (about 1M-parameter) model from scratch.</li>
+      <li><strong>Containers and virtualization.</strong> Setting up a home lab on a Raspberry Pi and Dell OptiPlex machines to practise Docker, Kubernetes and VM migration.</li>
+      <li><strong>System design.</strong> Working through DC/DR failover and cloud fallback, database design, load balancing, firewalls and data platforms.</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <p>Open to conversations about storage, infrastructure and upgrade work.</p>
+    <a class="big" href="mailto:dinesh19970921@outlook.com">dinesh19970921@outlook.com</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Dinesh Yadav, Bangalore. Updated December 2026.</div>
+</footer>
+
+<script>
+(function () {
+  // Each role: [start year, start month (1-12), end year, end month] — null end means "now".
+  var roles = [
+    { title: "System Administrator", org: "Wipro", from: [2017, 8], to: [2019, 9] },
+    { title: "Storage Administrator", org: "Quess Corp", from: [2021, 1], to: [2022, 1] },
+    { title: "Storage Administrator", org: "Binary Global (Airtel)", from: [2022, 1], to: [2024, 10] },
+    { title: "Professional Services Engineer 3", org: "NetApp", from: [2024, 10], to: null }
+  ];
+  var tints = ["var(--bay-1)", "var(--bay-2)", "var(--bay-3)", "var(--bay-4)"];
+  var MONTHS_PER_BAY = 4;
+
+  var now = new Date();
+  var nowYM = [now.getFullYear(), now.getMonth() + 1];
+  function months(a, b) { return (b[0] - a[0]) * 12 + (b[1] - a[1]); }
+
+  var shelf = document.getElementById("shelf");
+  var baysEl = document.getElementById("bays");
+  var legendEl = document.getElementById("legend");
+  var total = 0, bayCount = 0, allBays = [];
+
+  roles.forEach(function (r, i) {
+    var m = Math.max(1, months(r.from, r.to || nowYM));
+    total += m;
+    var n = Math.max(1, Math.round(m / MONTHS_PER_BAY));
+    bayCount += n;
+    for (var k = 0; k < n; k++) {
+      var b = document.createElement("div");
+      b.className = "bay";
+      b.dataset.role = i;
+      b.style.setProperty("--tint", tints[i]);
+      baysEl.appendChild(b);
+      allBays.push(b);
+    }
+    var li = document.createElement("li");
+    li.style.setProperty("--tint", tints[i]);
+    li.style.gridColumn = "span " + n;
+    li.dataset.role = i;
+    li.tabIndex = 0;
+    var years = r.from[0] + "–" + (r.to ? r.to[0] : "now");
+    li.innerHTML = "<strong></strong><span></span>";
+    li.querySelector("strong").textContent = r.title;
+    li.querySelector("span").textContent = r.org + ", " + years;
+    legendEl.appendChild(li);
+  });
+
+  baysEl.style.setProperty("--count", bayCount);
+  legendEl.style.setProperty("--count", bayCount);
+  allBays[allBays.length - 1].classList.add("newest");
+
+  var yrs = Math.floor(total / 12);
+  document.getElementById("shelf-caption").textContent =
+    yrs + " years of hands-on infrastructure work. Each drive bay is about four months.";
+
+  // Highlight one employer's bays from the shelf or the legend.
+  function focusRole(i) { if (i == null) shelf.removeAttribute("data-focus"); else shelf.setAttribute("data-focus", i); }
+  [baysEl, legendEl].forEach(function (el) {
+    el.addEventListener("mouseover", function (e) { var t = e.target.closest("[data-role]"); if (t) focusRole(t.dataset.role); });
+    el.addEventListener("mouseleave", function () { focusRole(null); });
+  });
+  legendEl.addEventListener("focusin", function (e) { var t = e.target.closest("[data-role]"); if (t) focusRole(t.dataset.role); });
+  legendEl.addEventListener("focusout", function () { focusRole(null); });
+
+  // Power-on: LEDs come up left to right, oldest work first.
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  allBays.forEach(function (b, k) {
+    if (reduce) b.classList.add("lit");
+    else setTimeout(function () { b.classList.add("lit"); }, 350 + k * 55);
+  });
+
+  // On GitHub Pages (username.github.io), link back to the GitHub profile.
+  var host = location.hostname;
+  if (/\.github\.io$/.test(host)) {
+    var gh = document.getElementById("github-link");
+    gh.querySelector("a").href = "https://github.com/" + host.replace(/\.github\.io$/, "");
+    gh.hidden = false;
+  }
+
+  // Hide the résumé link until resume.pdf is uploaded next to this page.
+  var rl = document.getElementById("resume-link");
+  if (location.protocol.indexOf("http") === 0) {
+    fetch("resume.pdf", { method: "HEAD" }).then(function (r) { if (!r.ok) rl.hidden = true; })
+      .catch(function () { rl.hidden = true; });
+  } else {
+    rl.hidden = true;
+  }
+})();
+</script>
+</body>
+</html>
