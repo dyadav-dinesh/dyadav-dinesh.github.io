@@ -11,7 +11,6 @@ A one-page portfolio site. It is a single `index.html` file with no build step, 
 
 ## Optional extras
 
-- **Résumé download:** export your résumé as a PDF, rename it `resume.pdf` and upload it next to `index.html`. The "Download résumé (PDF)" button appears automatically once the file is there.
-- **GitHub link:** when the site runs on `<your-username>.github.io`, a GitHub link to your profile appears automatically.
+- **Résumé download:** without a `resume.pdf`, the Resume buttons open the print dialog so visitors can save the page as a PDF. To offer your own file instead, export your résumé as a PDF, rename it `resume.pdf` and upload it next to `index.html`.
 - **Editing:** all the text is plain HTML in `index.html`. Edit it on GitHub (pencil icon) and commit; the site updates within a few minutes.
-- **The disk shelf:** each drive bay is about four months of experience, worked out from the dates in the `roles` list near the bottom of `index.html`. Your current NetApp role keeps growing by itself over time.
+- **Years of experience:** the totals and each role's duration are worked out from the `data-start` and `data-end` dates on each job in `index.html`, so they stay up to date by themselves.
