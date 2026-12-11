@@ -28,6 +28,9 @@
   * { box-sizing: border-box; }
 
   html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 
   body {
     margin: 0;
@@ -98,6 +101,44 @@
   }
   .actions .primary:hover { background: var(--link); color: #fff; }
   .actions a:not(.primary) { display: inline-block; padding: 0.7rem 0; }
+  button.primary { font: inherit; font-weight: 600; border: 0; cursor: pointer; }
+
+  /* Email options: address in plain sight, plus ways to write */
+  .email-panel {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    padding: 1rem 1.15rem 1.1rem;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .email-panel .addr {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+    word-break: break-all;
+    user-select: all;
+  }
+  .email-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin: 0.75rem 0 0;
+    font-weight: 600;
+    font-size: 0.975rem;
+  }
+  .email-options .copy {
+    font: inherit;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .email-options .copy:hover { background: var(--ink); color: var(--aisle); }
+  .email-status { min-height: 1.3em; margin: 0.5rem 0 0; color: var(--steel); font-size: 0.9rem; }
 
   /* ---------- Disk shelf ---------- */
   .shelf-figure { margin: 2.5rem 0 0; }
@@ -137,6 +178,7 @@
       var(--tint);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
     transition: filter 160ms ease;
+    cursor: pointer;
   }
   .bay::before { /* LED */
     content: "";
@@ -179,9 +221,9 @@
   .legend li {
     padding: 0.55rem 0.5rem 0 0;
     border-top: 3px solid var(--tint);
-    cursor: default;
   }
-  .legend li:focus-visible { outline-offset: 2px; }
+  .legend a { display: block; color: inherit; text-decoration: none; }
+  .legend a:hover strong, .legend a:focus-visible strong { text-decoration: underline; text-underline-offset: 0.18em; }
   .legend strong { display: block; font-weight: 650; }
   .legend span { color: var(--steel); }
 
@@ -221,6 +263,13 @@
     border-top: 1px solid var(--rule);
   }
   .job:first-child { border-top: 0; padding-top: 0; }
+  .job { scroll-margin-top: 1.5rem; border-radius: 4px; }
+  /* Arriving from the shelf: the chosen job glows briefly so it's easy to spot */
+  .job:target { animation: arrive 2s ease-out; }
+  @keyframes arrive {
+    from { background: rgba(163,196,216,0.5); box-shadow: 0 0 0 0.9rem rgba(163,196,216,0.5); }
+    to { background: transparent; box-shadow: 0 0 0 0.9rem rgba(163,196,216,0); }
+  }
   .job .when {
     margin: 0.2rem 0 0;
     color: var(--steel);
@@ -262,6 +311,7 @@
     font-weight: 700;
     font-variation-settings: "wdth" 110;
     word-break: break-word;
+    user-select: all;
   }
   .contact p { max-width: var(--measure); }
 
@@ -280,14 +330,17 @@
       margin-right: 0;
     }
     .legend li {
+      border-top: 0;
+      border-left: 4px solid var(--tint);
+      padding: 0 0 0 0.6rem;
+      margin: 0.3rem 0;
+    }
+    .legend a {
       display: flex;
       flex-wrap: wrap;
       gap: 0 0.5rem;
       align-items: baseline;
-      border-top: 0;
-      border-left: 4px solid var(--tint);
-      padding: 0.15rem 0 0.15rem 0.6rem;
-      margin: 0.45rem 0;
+      padding: 0.3rem 0;
     }
     .legend strong { display: inline; }
     .job, .skills { grid-template-columns: 1fr; }
@@ -300,6 +353,7 @@
   @media (prefers-reduced-motion: reduce) {
     .bay.newest.lit::before { animation: none; }
     .bay { transition: none; }
+    .job:target { animation: none; background: rgba(163,196,216,0.3); box-shadow: 0 0 0 0.9rem rgba(163,196,216,0.3); }
   }
 
   @media print {
@@ -315,10 +369,20 @@
   <p class="role">Professional Services Engineer 3, NetApp India</p>
   <p class="lede">Storage and infrastructure engineer in Bangalore. I plan and run upgrades for about 400 ONTAP, StorageGRID and cluster-switch nodes, and keep the servers around them patched and secure.</p>
   <ul class="actions">
-    <li><a class="primary" href="mailto:dinesh19970921@outlook.com">Email me</a></li>
+    <li><button type="button" class="primary" id="email-btn" aria-expanded="false" aria-controls="email-panel">Email me</button></li>
     <li id="resume-link"><a href="resume.pdf">Download résumé (PDF)</a></li>
     <li id="github-link" hidden><a href="#">GitHub</a></li>
   </ul>
+  <div class="email-panel" id="email-panel" hidden>
+    <p class="addr">dinesh19970921@outlook.com</p>
+    <div class="email-options">
+      <button type="button" class="copy">Copy address</button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dinesh19970921@outlook.com" target="_blank" rel="noopener">Write in Gmail</a>
+      <a href="https://outlook.live.com/mail/0/deeplink/compose?to=dinesh19970921@outlook.com" target="_blank" rel="noopener">Write in Outlook</a>
+      <a href="mailto:dinesh19970921@outlook.com">Open mail app</a>
+    </div>
+    <p class="email-status" aria-live="polite"></p>
+  </div>
 
   <figure class="shelf-figure">
     <div class="shelf" id="shelf" role="img" aria-label="A disk shelf where each drive bay is about four months of work: Wipro 2017 to 2019, Quess 2021 to 2022, Binary Global for Bharti Airtel 2022 to 2024, and NetApp from 2024 to now.">
@@ -334,7 +398,7 @@
   <section id="experience" aria-labelledby="experience-h">
     <h2 id="experience-h">Experience</h2>
     <ol class="jobs" reversed>
-      <li class="job">
+      <li class="job" id="job-netapp">
         <p class="when">Oct 2024 – now</p>
         <div>
           <h3>Professional Services Engineer 3 (L3)</h3>
@@ -348,7 +412,7 @@
           </ul>
         </div>
       </li>
-      <li class="job">
+      <li class="job" id="job-binary">
         <p class="when">Jan 2022 – Oct 2024</p>
         <div>
           <h3>Storage Administrator</h3>
@@ -361,7 +425,7 @@
           </ul>
         </div>
       </li>
-      <li class="job">
+      <li class="job" id="job-quess">
         <p class="when">Jan 2021 – Jan 2022</p>
         <div>
           <h3>Storage Administrator</h3>
@@ -373,7 +437,7 @@
           </ul>
         </div>
       </li>
-      <li class="job">
+      <li class="job" id="job-wipro">
         <p class="when">Aug 2017 – Sep 2019</p>
         <div>
           <h3>System Administrator</h3>
@@ -441,7 +505,14 @@
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Get in touch</h2>
     <p>Open to conversations about storage, infrastructure and upgrade work.</p>
-    <a class="big" href="mailto:dinesh19970921@outlook.com">dinesh19970921@outlook.com</a>
+    <p class="big">dinesh19970921@outlook.com</p>
+    <div class="email-options">
+      <button type="button" class="copy">Copy address</button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dinesh19970921@outlook.com" target="_blank" rel="noopener">Write in Gmail</a>
+      <a href="https://outlook.live.com/mail/0/deeplink/compose?to=dinesh19970921@outlook.com" target="_blank" rel="noopener">Write in Outlook</a>
+      <a href="mailto:dinesh19970921@outlook.com">Open mail app</a>
+    </div>
+    <p class="email-status" aria-live="polite"></p>
   </section>
 
 </main>
@@ -454,10 +525,10 @@
 (function () {
   // Each role: [start year, start month (1-12), end year, end month] — null end means "now".
   var roles = [
-    { title: "System Administrator", org: "Wipro", from: [2017, 8], to: [2019, 9] },
-    { title: "Storage Administrator", org: "Quess Corp", from: [2021, 1], to: [2022, 1] },
-    { title: "Storage Administrator", org: "Binary Global (Airtel)", from: [2022, 1], to: [2024, 10] },
-    { title: "Professional Services Engineer 3", org: "NetApp", from: [2024, 10], to: null }
+    { title: "System Administrator", org: "Wipro", from: [2017, 8], to: [2019, 9], job: "job-wipro" },
+    { title: "Storage Administrator", org: "Quess Corp", from: [2021, 1], to: [2022, 1], job: "job-quess" },
+    { title: "Storage Administrator", org: "Binary Global (Airtel)", from: [2022, 1], to: [2024, 10], job: "job-binary" },
+    { title: "Professional Services Engineer 3", org: "NetApp", from: [2024, 10], to: null, job: "job-netapp" }
   ];
   var tints = ["var(--bay-1)", "var(--bay-2)", "var(--bay-3)", "var(--bay-4)"];
   var MONTHS_PER_BAY = 4;
@@ -488,11 +559,14 @@
     li.style.setProperty("--tint", tints[i]);
     li.style.gridColumn = "span " + n;
     li.dataset.role = i;
-    li.tabIndex = 0;
     var years = r.from[0] + "–" + (r.to ? r.to[0] : "now");
-    li.innerHTML = "<strong></strong><span></span>";
-    li.querySelector("strong").textContent = r.title;
-    li.querySelector("span").textContent = r.org + ", " + years;
+    var a = document.createElement("a");
+    a.href = "#" + r.job;
+    a.innerHTML = "<strong></strong><span></span>";
+    a.querySelector("strong").textContent = r.title;
+    a.querySelector("span").textContent = r.org + ", " + years;
+    a.setAttribute("aria-label", r.title + " at " + r.org + ", " + years + ": see details");
+    li.appendChild(a);
     legendEl.appendChild(li);
   });
 
@@ -512,6 +586,51 @@
   });
   legendEl.addEventListener("focusin", function (e) { var t = e.target.closest("[data-role]"); if (t) focusRole(t.dataset.role); });
   legendEl.addEventListener("focusout", function () { focusRole(null); });
+
+  // Clicking a bay goes to that job, same as its label.
+  baysEl.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-role]");
+    if (t) location.hash = roles[t.dataset.role].job;
+  });
+
+  // Email: show the address with ways to write, instead of relying on a mail app being set up.
+  var emailBtn = document.getElementById("email-btn");
+  var emailPanel = document.getElementById("email-panel");
+  emailBtn.addEventListener("click", function () {
+    var open = emailPanel.hidden;
+    emailPanel.hidden = !open;
+    emailBtn.setAttribute("aria-expanded", String(open));
+  });
+
+  var ADDRESS = "dinesh19970921@outlook.com";
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".email-options .copy"), function (btn) {
+    var status = btn.parentNode.parentNode.querySelector(".email-status");
+    btn.addEventListener("click", function () {
+      copyText(ADDRESS).then(function () {
+        btn.textContent = "Copied";
+        status.textContent = "Email address copied. Paste it into any email app.";
+        setTimeout(function () { btn.textContent = "Copy address"; status.textContent = ""; }, 3000);
+      }, function () {
+        status.textContent = "Couldn't copy automatically. Select the address above and copy it.";
+      });
+    });
+  });
 
   // Power-on: LEDs come up left to right, oldest work first.
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
